@@ -5,8 +5,11 @@ import pandas as pd
 chemins = [
     Path("data/titanic_propre.csv"),
     Path("../Exercice-8/data/titanic_propre.csv"),
+    Path("projet-python/Exercice-8/data/titanic_propre.csv"),
 ]
-chemin_csv = next((chemin for chemin in chemins if chemin.exists()), chemins[-1])
+chemin_csv = next((chemin for chemin in chemins if chemin.exists()), None)
+if chemin_csv is None:
+    raise FileNotFoundError("Lancez l'exercice depuis le depot ou son dossier.")
 df = pd.read_csv(chemin_csv)
 
 

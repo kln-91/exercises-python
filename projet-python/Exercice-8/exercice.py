@@ -21,9 +21,8 @@ titanic = titanic.drop(columns=["deck"])
 # Cellule 3 : Examen des doublons
 nb_doublons = titanic.duplicated().sum()
 print("Nombre de lignes dupliquees detectees :", nb_doublons)
-# Choix : on conserve ou on supprime selon la justification documentee en Markdown
-# Exemple si suppression des doublons exacts :
-titanic = titanic.drop_duplicates()
+# On conserve les lignes : sans identifiant passager, des lignes identiques
+# peuvent correspondre a des personnes differentes.
 
 
 # Cellule 4 : Suppression des colonnes redondantes et correction des types
@@ -50,7 +49,7 @@ print("Nombre de billets au-dessus de la borne haute :", len(billets_hors_bornes
 # Cellule 6 : Sauvegarde du jeu nettoye
 from pathlib import Path
 
-data_dir = Path("data")
+data_dir = Path(__file__).resolve().parent / "data"
 data_dir.mkdir(parents=True, exist_ok=True)
 titanic.to_csv(data_dir / "titanic_propre.csv", index=False)
 print("Fichier data/titanic_propre.csv enregistré :", titanic.shape)
